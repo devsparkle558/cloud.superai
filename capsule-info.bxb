@@ -1,0 +1,15 @@
+capsule-info {
+  display-name (Example Name)
+  developer-name (Example Developer)
+  description ("Example capsule description")
+  dispatch-name (Example Capsule)
+  
+  // Add at least one search keyword here
+  search-keywords {
+    keyword (Example)
+    keyword (Sample)
+  }
+  
+  // Set your own image for your capsule's icon
+  icon-asset (images/icons/bixby_launcher.png)
+}

@@ -1,0 +1,9 @@
+hints {
+  uncategorized {
+    hint (Ask Super AI what is artificial intelligence)
+    hint (With Super AI, explain how machine learning works)
+    hint (In Super AI, write a Fibonacci function in Python)
+    hint (Ask Super AI what is the difference between RAM and ROM)
+    hint (With Super AI, translate hello world to French)
+  }
+}

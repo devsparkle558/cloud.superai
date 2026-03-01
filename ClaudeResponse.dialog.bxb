@@ -1,0 +1,70 @@
+dialog (Result) {
+  match {
+    ClaudeResponse (this) {
+      from-output {
+        AskClaude (this)
+      }
+    }
+  }
+  template {
+    "#{value(this.text)}"
+  }
+}
+
+dialog (Result) {
+  match {
+    ClaudeResponse (this) {
+      from-output {
+        SearchInfo (this)
+      }
+    }
+  }
+  template {
+    "Here's what I found: #{value(this.text)}"
+  }
+}
+
+dialog (Result) {
+  match {
+    ClaudeResponse (this) {
+      from-output {
+        RunCode (this)
+      }
+    }
+  }
+  template {
+    "Here's your code: #{value(this.text)}"
+  }
+}
+
+dialog (Result) {
+  match {
+    ClaudeResponse (this) {
+      from-output {
+        SendMessage (this)
+      }
+    }
+  }
+  template {
+    "#{value(this.text)}"
+  }
+}
+```
+
+---
+
+## ✅ המבנה הסופי הנכון של כל ה-resources:
+```
+resources/
+├── base/
+│   ├── layouts/
+│   │   ├── ClaudeResponse.layout.bxb       ← אתה כאן עכשיו
+│   │   └── ClaudeCodeResponse.layout.bxb
+│   ├── views/
+│   │   └── ClaudeResponse.view.bxb
+│   └── capsule.properties
+└── en/
+    ├── dialog/
+    │   └── ClaudeResponse.dialog.bxb
+    └── training/
+        └── (training files)

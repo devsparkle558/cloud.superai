@@ -1,0 +1,20 @@
+action (SendMessage) {
+  type (Commit)
+  collect {
+    input (recipient) {
+      type (text)
+      min (Required)
+      max (One)
+    }
+    input (messageContent) {
+      type (text)
+      min (Required)
+      max (One)
+    }
+  }
+  output (cloud.superai:ClaudeResponse)
+  
+  local-endpoint (claudeAPI.js) {
+    function (sendMessageWithClaude)
+  }
+}

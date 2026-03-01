@@ -1,0 +1,9 @@
+capsule {
+  id (cloud.superai)
+  version (0.1.0)
+  format (3)
+  
+  targets {
+    target (bixby-mobile-en-US)
+  }
+}
