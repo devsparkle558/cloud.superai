@@ -1,0 +1,14 @@
+layout-macro (ClaudeResponse) {
+  params {
+    param (response) {
+      type (ClaudeResponse)
+      description (The Claude API response)
+    }
+  }
+  content {
+    box {
+      halign (Center)
+      text ("#{value(response.text)}")
+    }
+  }
+}

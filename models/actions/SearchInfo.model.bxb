@@ -1,0 +1,15 @@
+action (SearchInfo) {
+  type (Search)
+  collect {
+    input (query) {
+      type (text)
+      min (Required)
+      max (One)
+    }
+  }
+  output (cloud.superai:ClaudeResponse)
+  
+  local-endpoint (resources/code/claudeAPI.js) {
+    function (searchWithClaude)
+  }
+}

@@ -2,8 +2,17 @@ capsule {
   id (cloud.superai)
   version (0.1.0)
   format (3)
+  runtime-version (8)
   
   targets {
     target (bixby-mobile-en-US)
+  }
+  
+  store-countries {
+    country (US)
+  }
+  
+  store-sections {
+    section (Productivity)
   }
 }

@@ -1,10 +1,20 @@
 hints {
   uncategorized {
-    hint (In SuperAI artificial intelligence)
-    hint (With SuperAI explain how machine learning works)
-    hint (Ask SuperAI to write a Fibonacci function in Python)
-    hint (In SuperAI what is the difference between RAM and ROM)
-    hint (With SuperAI translate hello world to French)
-    hint (Ask SuperAI to summarize the history of the internet)
+    hint (Ask SuperAI) {
+      dialog (Ask SuperAI a question)
+      value (AskClaude)
+    }
+    hint (Search with SuperAI) {
+      dialog (Search for information)
+      value (SearchInfo)
+    }
+    hint (Generate code with SuperAI) {
+      dialog (Generate code)
+      value (RunCode)
+    }
+    hint (Compose message with SuperAI) {
+      dialog (Compose a message)
+      value (SendMessage)
+    }
   }
 }

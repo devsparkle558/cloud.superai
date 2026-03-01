@@ -1,0 +1,23 @@
+action (AskClaude) {
+  type (Search)
+  collect {
+    input (userQuery) {
+      type (text)
+      min (Required)
+      max (One)
+    }
+    input (mode) {
+      type (text)
+      min (Optional)
+      max (One)
+      default-init {
+        template ("chat")
+      }
+    }
+  }
+  output (cloud.superai:ClaudeResponse)
+  
+  local-endpoint (resources/code/claudeAPI.js) {
+    function (askClaude)
+  }
+}

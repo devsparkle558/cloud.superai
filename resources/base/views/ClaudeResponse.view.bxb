@@ -1,0 +1,10 @@
+view {
+  match: ClaudeResponse (this)
+  render {
+    layout-macro (ClaudeResponse) {
+      param (response) {
+        expression (this)
+      }
+    }
+  }
+}

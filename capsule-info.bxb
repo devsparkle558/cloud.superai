@@ -1,15 +1,16 @@
 capsule-info {
-  display-name (Example Name)
-  developer-name (Example Developer)
-  description ("Example capsule description")
-  dispatch-name (Example Capsule)
+  display-name (SuperAI)
+  developer-name (SuperAI Team)
+  description ("SuperAI is a powerful Bixby assistant powered by Claude AI. Ask questions, search information, generate code, and compose messages with advanced AI capabilities.")
+  dispatch-name (SuperAI)
   
-  // Add at least one search keyword here
   search-keywords {
-    keyword (Example)
-    keyword (Sample)
+    keyword (AI)
+    keyword (Claude)
+    keyword (Chat)
+    keyword (Code)
+    keyword (Search)
   }
   
-  // Set your own image for your capsule's icon
-  icon-asset (images/icons/bixby_launcher.png)
+  icon-asset (bixby_launcher.png)
 }

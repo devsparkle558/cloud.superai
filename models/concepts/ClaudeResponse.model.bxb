@@ -1,0 +1,17 @@
+structure (ClaudeResponse) {
+  property (text) {
+    type (text)
+    min (Required)
+    max (One)
+  }
+  property (hasCode) {
+    type (Boolean)
+    min (Optional)
+    max (One)
+  }
+  property (sources) {
+    type (text)
+    min (Optional)
+    max (Many)
+  }
+}
