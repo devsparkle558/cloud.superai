@@ -14,7 +14,7 @@ action (SendMessage) {
   }
   output (cloud.superai:ClaudeResponse)
   
-  local-endpoint (resources/code/claudeAPI.js) {
+  endpoint (resources/code/claudeAPI.js) {
     function (sendMessageWithClaude)
   }
 }

@@ -10,14 +10,11 @@ action (AskClaude) {
       type (text)
       min (Optional)
       max (One)
-      default-init {
-        template ("chat")
-      }
     }
   }
   output (cloud.superai:ClaudeResponse)
   
-  local-endpoint (resources/code/claudeAPI.js) {
+  endpoint (resources/code/claudeAPI.js) {
     function (askClaude)
   }
 }

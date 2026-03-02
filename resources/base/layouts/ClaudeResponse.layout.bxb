@@ -1,4 +1,4 @@
-layout-macro (ClaudeResponse) {
+layout-macro-def (ClaudeResponse) {
   params {
     param (response) {
       type (ClaudeResponse)

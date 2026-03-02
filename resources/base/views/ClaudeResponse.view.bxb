@@ -1,4 +1,4 @@
-view {
+result-view {
   match: ClaudeResponse (this)
   render {
     layout-macro (ClaudeResponse) {

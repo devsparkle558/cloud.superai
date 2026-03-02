@@ -1,20 +1,20 @@
 hints {
   uncategorized {
     hint (Ask SuperAI) {
-      dialog (Ask SuperAI a question)
-      value (AskClaude)
+      unconstrained
+      action (AskClaude)
     }
     hint (Search with SuperAI) {
-      dialog (Search for information)
-      value (SearchInfo)
+      unconstrained
+      action (SearchInfo)
     }
     hint (Generate code with SuperAI) {
-      dialog (Generate code)
-      value (RunCode)
+      unconstrained
+      action (RunCode)
     }
     hint (Compose message with SuperAI) {
-      dialog (Compose a message)
-      value (SendMessage)
+      unconstrained
+      action (SendMessage)
     }
   }
 }

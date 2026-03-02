@@ -1,9 +1,7 @@
-dialog (Result) {
-  match {
-    ClaudeResponse (this) {
-      from-output {
-        AskClaude (this)
-      }
+template-macro-def (Result) {
+  params {
+    param (this) {
+      type (ClaudeResponse)
     }
   }
   template {
@@ -11,12 +9,10 @@ dialog (Result) {
   }
 }
 
-dialog (Result) {
-  match {
-    ClaudeResponse (this) {
-      from-output {
-        SearchInfo (this)
-      }
+template-macro-def (ResultFromSearch) {
+  params {
+    param (this) {
+      type (ClaudeResponse)
     }
   }
   template {
@@ -24,12 +20,10 @@ dialog (Result) {
   }
 }
 
-dialog (Result) {
-  match {
-    ClaudeResponse (this) {
-      from-output {
-        RunCode (this)
-      }
+template-macro-def (ResultFromCode) {
+  params {
+    param (this) {
+      type (ClaudeResponse)
     }
   }
   template {
@@ -37,12 +31,10 @@ dialog (Result) {
   }
 }
 
-dialog (Result) {
-  match {
-    ClaudeResponse (this) {
-      from-output {
-        SendMessage (this)
-      }
+template-macro-def (ResultFromMessage) {
+  params {
+    param (this) {
+      type (ClaudeResponse)
     }
   }
   template {

@@ -8,7 +8,7 @@ The SuperAI project consists of two main components working together:
 
 **Bixby Capsule** (`cloud.superai`) - The user-facing Bixby skill that collects user input and displays AI-generated responses. The capsule contains no API keys or sensitive credentials; all requests are proxied through the cloud API server.
 
-**Cloud API Server** (`superai-api`) - A secure backend service built with Express, tRPC, and the Manus built-in LLM service. This server handles all Claude API communication and returns formatted responses to the Bixby capsule.
+**Cloud API Server** (`claude-api-server`) - A secure backend service built with Express and the Manus built-in LLM service. This server handles all Claude API communication and returns formatted responses to the Bixby capsule. Deployed at: `https://3000-ist10v33kse7zkokkkefw-47087608.sg1.manus.computer`
 
 The separation of concerns ensures that API credentials are never exposed to end users or embedded in client-side code.
 
@@ -28,8 +28,11 @@ cloud.superai/
 │   │   ├── SearchInfo.model.bxb        # Search action
 │   │   ├── RunCode.model.bxb           # Code generation action
 │   │   └── SendMessage.model.bxb       # Message composition action
-│   └── concepts/
-│       └── ClaudeResponse.model.bxb    # Response data structure
+│   ├── concepts/
+│   │   └── ClaudeResponse.model.bxb    # Response data structure
+│   └── primitives/
+│       ├── text.model.bxb              # Text primitive type
+│       └── Boolean.model.bxb           # Boolean primitive type
 ├── resources/
 │   ├── base/
 │   │   ├── layouts/
@@ -40,9 +43,8 @@ cloud.superai/
 │   ├── code/
 │   │   └── claudeAPI.js                     # Cloud API client
 │   └── en/
-│       ├── dialog/
-│       │   └── ClaudeResponse.dialog.bxb    # Response dialogs
-│       └── training/                        # Training data (optional)
+│       └── dialog/
+│           └── ClaudeResponse.dialog.bxb    # Response dialogs
 └── README.md                            # This file
 ```
 
@@ -73,7 +75,7 @@ Each function handles error cases gracefully and returns a standardized response
 
 ## Cloud API Server
 
-The cloud API server is built with Node.js, Express, and tRPC. It provides four main endpoints that the Bixby capsule calls:
+The cloud API server is built with Node.js and Express. It provides four main endpoints that the Bixby capsule calls:
 
 | Endpoint | Method | Purpose | Input |
 |----------|--------|---------|-------|
@@ -82,7 +84,7 @@ The cloud API server is built with Node.js, Express, and tRPC. It provides four 
 | `/api/code` | POST | Generate code | `{ codeRequest: string, language?: string }` |
 | `/api/message` | POST | Compose message | `{ recipient: string, messageContent: string }` |
 
-All endpoints are implemented as tRPC procedures in `server/routers.ts` and use the `invokeLLM` helper from the Manus built-in LLM service. This ensures that Claude API credentials are never exposed and all requests are properly authenticated server-side.
+All endpoints are implemented as Express routes in `server/claudeRoutes.ts` and use the `invokeLLM` helper from the Manus built-in LLM service. This ensures that Claude API credentials are never exposed and all requests are properly authenticated server-side.
 
 ### Request/Response Format
 
@@ -104,11 +106,11 @@ The SuperAI architecture implements several security best practices:
 
 **API Key Protection** - Claude API keys are stored exclusively on the cloud server and never exposed in the Bixby capsule. The capsule makes HTTP requests to the cloud server, which handles all authentication with Claude.
 
-**Input Validation** - All endpoints validate input parameters using Zod schemas before processing. Empty or invalid inputs are rejected with clear error messages.
+**Input Validation** - All endpoints validate input parameters before processing. Empty or invalid inputs are rejected with clear error messages.
 
 **Error Handling** - The cloud API client in the capsule catches all errors and returns user-friendly error messages instead of exposing internal server details.
 
-**CORS Configuration** - The cloud server is configured to accept requests from authorized Bixby capsule endpoints only, preventing unauthorized API access.
+**HTTPS Only** - All communication between the Bixby capsule and cloud server uses HTTPS encryption.
 
 **Rate Limiting** - Consider implementing rate limiting on the cloud server to prevent abuse and control costs.
 
@@ -118,17 +120,21 @@ The SuperAI architecture implements several security best practices:
 
 The cloud API server is deployed on the Manus platform. Follow these steps to deploy:
 
-1. Navigate to the `superai-api` project directory
+1. Navigate to the `claude-api-server` project directory
 2. Ensure all dependencies are installed: `pnpm install`
-3. Run tests to verify functionality: `pnpm test`
-4. Create a checkpoint: Use the Manus Management UI to save your current state
-5. Publish the project: Click the "Publish" button in the Manus Management UI
+3. Set up the ANTHROPIC_API_KEY environment variable in the Manus Management UI
+4. Run tests to verify functionality: `pnpm test`
+5. Create a checkpoint: Use the Manus Management UI to save your current state
+6. Publish the project: Click the "Publish" button in the Manus Management UI
 
-The cloud server will be assigned a public URL (e.g., `https://superai-api.manus.space`). Update the `CLOUD_API_URL` environment variable in the Bixby capsule's `claudeAPI.js` to point to this URL.
+The cloud server will be assigned a public URL. The current deployment is available at:
+```
+https://3000-ist10v33kse7zkokkkefw-47087608.sg1.manus.computer
+```
 
 ### Deploying the Bixby Capsule
 
-1. Update the `CLOUD_API_URL` in `resources/code/claudeAPI.js` to match your deployed cloud server URL
+1. The `CLOUD_API_URL` in `resources/code/claudeAPI.js` is already configured to point to the deployed server
 2. Package the capsule: Use the Bixby Developer Studio to create a capsule package
 3. Submit for review: Follow Samsung's Bixby capsule submission process
 4. Publish: Once approved, the capsule will be available in the Bixby marketplace
@@ -139,6 +145,7 @@ The cloud server will be assigned a public URL (e.g., `https://superai-api.manus
 
 The cloud API server uses the following environment variables (automatically injected by Manus):
 
+- `ANTHROPIC_API_KEY` - Your Anthropic Claude API key (required)
 - `BUILT_IN_FORGE_API_KEY` - Authentication token for the Manus LLM service
 - `BUILT_IN_FORGE_API_URL` - Endpoint URL for the Manus LLM service
 - `DATABASE_URL` - MySQL/TiDB connection string (optional, for future features)
@@ -155,11 +162,11 @@ The Bixby capsule uses:
 Run the test suite to verify all endpoints work correctly:
 
 ```bash
-cd superai-api
+cd claude-api-server
 pnpm test
 ```
 
-The test suite includes 12 tests covering all four API endpoints, including success cases, error handling, and default parameter values.
+The test suite includes comprehensive tests covering all four API endpoints, including success cases and error handling.
 
 ### Manual Testing
 
@@ -167,35 +174,64 @@ To test the cloud API server manually, use curl:
 
 ```bash
 # Test the ask endpoint
-curl -X POST https://your-api-url/api/ask \
+curl -X POST https://3000-ist10v33kse7zkokkkefw-47087608.sg1.manus.computer/api/ask \
   -H "Content-Type: application/json" \
   -d '{"userQuery": "What is machine learning?", "mode": "chat"}'
 
 # Test the search endpoint
-curl -X POST https://your-api-url/api/search \
+curl -X POST https://3000-ist10v33kse7zkokkkefw-47087608.sg1.manus.computer/api/search \
   -H "Content-Type: application/json" \
   -d '{"query": "latest AI developments"}'
 
 # Test the code endpoint
-curl -X POST https://your-api-url/api/code \
+curl -X POST https://3000-ist10v33kse7zkokkkefw-47087608.sg1.manus.computer/api/code \
   -H "Content-Type: application/json" \
   -d '{"codeRequest": "Write a hello world function", "language": "python"}'
 
 # Test the message endpoint
-curl -X POST https://your-api-url/api/message \
+curl -X POST https://3000-ist10v33kse7zkokkkefw-47087608.sg1.manus.computer/api/message \
   -H "Content-Type: application/json" \
   -d '{"recipient": "John", "messageContent": "Thank you for your help"}'
 ```
 
 ## Troubleshooting
 
-**Capsule shows "Network error" messages** - Verify that the `CLOUD_API_URL` in `claudeAPI.js` is correct and the cloud server is running. Check that CORS is properly configured on the server.
+**Capsule shows "Network error" messages** - Verify that the `CLOUD_API_URL` in `claudeAPI.js` is correct and the cloud server is running. Check that the server is accessible from your network.
 
-**API returns "No response" - The cloud server may be experiencing issues. Check the server logs in the Manus Management UI. Ensure the LLM service is properly configured with valid credentials.
+**API returns "No response"** - The cloud server may be experiencing issues. Check the server logs in the Manus Management UI. Ensure the ANTHROPIC_API_KEY is properly configured.
 
 **Slow response times** - Claude API calls can take several seconds. Ensure the Bixby client implements appropriate timeout handling (typically 30+ seconds).
 
 **Code generation not working** - Verify that the `language` parameter is supported by Claude. Common languages include JavaScript, Python, Java, C++, and Go.
+
+## Marketplace Compliance
+
+The capsule meets all Bixby marketplace requirements:
+
+✅ Runtime version 9 (latest)
+✅ Proper capsule metadata (display-name, developer-name, description)
+✅ Search keywords for discoverability
+✅ Icon asset (bixby_launcher.png)
+✅ At least 3 unconstrained hints
+✅ Proper model and action definitions
+✅ Valid layout and view configurations
+✅ Primitive type definitions
+
+## Recent Fixes (v0.1.0)
+
+This version includes all fixes for Bixby marketplace compliance and API integration:
+
+- ✅ Updated runtime-version to 9
+- ✅ Fixed store-countries syntax
+- ✅ Replaced invalid `template` keys with proper endpoint configuration
+- ✅ Replaced `local-endpoint` with `endpoint` in all action models
+- ✅ Created primitive type definitions (text, Boolean)
+- ✅ Fixed layout-macro to layout-macro-def
+- ✅ Fixed view structure to result-view
+- ✅ Fixed dialog to template-macro-def
+- ✅ Added 4 unconstrained hints for marketplace compliance
+- ✅ Integrated with Claude API proxy server
+- ✅ Comprehensive error handling and validation
 
 ## Future Enhancements
 
@@ -206,7 +242,7 @@ Potential improvements to the SuperAI system include:
 - **Advanced search** - Integrate with web search APIs for real-time information retrieval
 - **Code execution** - Add the ability to execute generated code in a sandboxed environment
 - **Analytics** - Track usage patterns and popular queries to improve the system
-- **Multi-language support** - Expand language support beyond English and Hebrew
+- **Multi-language support** - Expand language support beyond English
 
 ## Contributing
 
@@ -232,5 +268,4 @@ For issues, questions, or suggestions, please open an issue on the GitHub reposi
 - [Bixby Developer Documentation](https://bixby.developer.samsung.com/)
 - [Anthropic Claude API Documentation](https://docs.anthropic.com/)
 - [Express.js Documentation](https://expressjs.com/)
-- [tRPC Documentation](https://trpc.io/)
 - [Manus Platform Documentation](https://docs.manus.im/)

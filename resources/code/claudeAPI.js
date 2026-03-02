@@ -13,8 +13,9 @@
 
 const https = require('https');
 
-// Cloud API server endpoint (set to your deployed server URL)
-const CLOUD_API_URL = process.env.CLOUD_API_URL || 'https://api.superai.cloud';
+// Cloud API server endpoint - set to your deployed Manus server
+// The server is running at: https://3000-ist10v33kse7zkokkkefw-47087608.sg1.manus.computer
+const CLOUD_API_URL = process.env.CLOUD_API_URL || 'https://3000-ist10v33kse7zkokkkefw-47087608.sg1.manus.computer';
 
 /**
  * Make a request to the cloud API server
