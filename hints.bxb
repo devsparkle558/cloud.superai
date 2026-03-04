@@ -16,5 +16,17 @@ hints {
       unconstrained
       action (SendMessage)
     }
+    hint (Generate an image) {
+      unconstrained
+      action (GenerateImage)
+    }
+    hint (Generate a video) {
+      unconstrained
+      action (GenerateVideo)
+    }
+    hint (Search the web) {
+      unconstrained
+      action (WebSearch)
+    }
   }
 }

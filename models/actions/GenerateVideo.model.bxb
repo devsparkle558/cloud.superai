@@ -1,0 +1,20 @@
+action (GenerateVideo) {
+  type (Search)
+  collect {
+    input (prompt) {
+      type (text)
+      min (Required)
+      max (One)
+    }
+    input (duration) {
+      type (text)
+      min (Optional)
+      max (One)
+    }
+  }
+  output (cloud.superai:ClaudeResponse)
+  
+  function (resources/code/claudeAPI.js) {
+    name (generateVideoWithClaude)
+  }
+}

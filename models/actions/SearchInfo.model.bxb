@@ -9,7 +9,7 @@ action (SearchInfo) {
   }
   output (cloud.superai:ClaudeResponse)
   
-  endpoint (resources/code/claudeAPI.js) {
-    function (searchWithClaude)
+  function (resources/code/claudeAPI.js) {
+    name (searchWithClaude)
   }
 }

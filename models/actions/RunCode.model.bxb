@@ -14,7 +14,7 @@ action (RunCode) {
   }
   output (cloud.superai:ClaudeResponse)
   
-  endpoint (resources/code/claudeAPI.js) {
-    function (runCodeWithClaude)
+  function (resources/code/claudeAPI.js) {
+    name (runCodeWithClaude)
   }
 }

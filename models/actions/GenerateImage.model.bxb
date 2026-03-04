@@ -1,0 +1,15 @@
+action (GenerateImage) {
+  type (Search)
+  collect {
+    input (prompt) {
+      type (text)
+      min (Required)
+      max (One)
+    }
+  }
+  output (cloud.superai:ClaudeResponse)
+  
+  function (resources/code/claudeAPI.js) {
+    name (generateImageWithClaude)
+  }
+}

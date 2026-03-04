@@ -12,10 +12,11 @@
  */
 
 const https = require('https');
+const http = require('http');
 
 // Cloud API server endpoint - set to your deployed Manus server
-// The server is running at: https://3000-ist10v33kse7zkokkkefw-47087608.sg1.manus.computer
-const CLOUD_API_URL = process.env.CLOUD_API_URL || 'https://3000-ist10v33kse7zkokkkefw-47087608.sg1.manus.computer';
+// Default to localhost for development, override with CLOUD_API_URL environment variable
+const CLOUD_API_URL = process.env.CLOUD_API_URL || 'http://localhost:3000';
 
 /**
  * Make a request to the cloud API server
@@ -26,11 +27,14 @@ const CLOUD_API_URL = process.env.CLOUD_API_URL || 'https://3000-ist10v33kse7zko
 function callCloudAPI(endpoint, payload) {
   return new Promise((resolve, reject) => {
     const url = new URL(CLOUD_API_URL + endpoint);
+    const isHttps = url.protocol === 'https:';
+    const client = isHttps ? https : http;
     
     const body = JSON.stringify(payload);
 
     const options = {
       hostname: url.hostname,
+      port: url.port,
       path: url.pathname + url.search,
       method: 'POST',
       headers: {
@@ -40,7 +44,7 @@ function callCloudAPI(endpoint, payload) {
       }
     };
 
-    const req = https.request(options, (res) => {
+    const req = client.request(options, (res) => {
       let data = '';
       
       res.on('data', chunk => data += chunk);
@@ -194,6 +198,103 @@ module.exports.sendMessageWithClaude = async function(input) {
     console.error('sendMessageWithClaude error:', error.message);
     return {
       text: `Message error: ${error.message}`,
+      hasCode: false,
+      sources: []
+    };
+  }
+};
+
+/**
+ * Generate an image
+ * @param {object} input - { prompt: string }
+ * @returns {Promise<object>} - { text, hasCode, sources }
+ */
+module.exports.generateImageWithClaude = async function(input) {
+  try {
+    const { prompt } = input;
+    
+    if (!prompt) {
+      throw new Error('Image prompt is required');
+    }
+
+    const response = await callCloudAPI('/api/image', {
+      prompt
+    });
+
+    return {
+      text: response.url || 'Image generated successfully',
+      hasCode: false,
+      sources: response.sources || []
+    };
+  } catch (error) {
+    console.error('generateImageWithClaude error:', error.message);
+    return {
+      text: `Image generation error: ${error.message}`,
+      hasCode: false,
+      sources: []
+    };
+  }
+};
+
+/**
+ * Generate a video
+ * @param {object} input - { prompt: string, duration?: string }
+ * @returns {Promise<object>} - { text, hasCode, sources }
+ */
+module.exports.generateVideoWithClaude = async function(input) {
+  try {
+    const { prompt, duration } = input;
+    
+    if (!prompt) {
+      throw new Error('Video prompt is required');
+    }
+
+    const response = await callCloudAPI('/api/video', {
+      prompt,
+      duration: duration || '10s'
+    });
+
+    return {
+      text: response.url || 'Video generated successfully',
+      hasCode: false,
+      sources: response.sources || []
+    };
+  } catch (error) {
+    console.error('generateVideoWithClaude error:', error.message);
+    return {
+      text: `Video generation error: ${error.message}`,
+      hasCode: false,
+      sources: []
+    };
+  }
+};
+
+/**
+ * Perform a web search
+ * @param {object} input - { query: string }
+ * @returns {Promise<object>} - { text, hasCode, sources }
+ */
+module.exports.webSearchWithClaude = async function(input) {
+  try {
+    const { query } = input;
+    
+    if (!query) {
+      throw new Error('Search query is required');
+    }
+
+    const response = await callCloudAPI('/api/websearch', {
+      query
+    });
+
+    return {
+      text: response.text || 'No search results found',
+      hasCode: false,
+      sources: response.sources || []
+    };
+  } catch (error) {
+    console.error('webSearchWithClaude error:', error.message);
+    return {
+      text: `Web search error: ${error.message}`,
       hasCode: false,
       sources: []
     };

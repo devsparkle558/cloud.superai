@@ -14,7 +14,7 @@ action (AskClaude) {
   }
   output (cloud.superai:ClaudeResponse)
   
-  endpoint (resources/code/claudeAPI.js) {
-    function (askClaude)
+  function (resources/code/claudeAPI.js) {
+    name (askClaude)
   }
 }

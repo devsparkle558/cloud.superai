@@ -1,0 +1,15 @@
+action (WebSearch) {
+  type (Search)
+  collect {
+    input (query) {
+      type (text)
+      min (Required)
+      max (One)
+    }
+  }
+  output (cloud.superai:ClaudeResponse)
+  
+  function (resources/code/claudeAPI.js) {
+    name (webSearchWithClaude)
+  }
+}

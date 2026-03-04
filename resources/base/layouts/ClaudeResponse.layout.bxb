@@ -2,13 +2,13 @@ layout-macro-def (ClaudeResponse) {
   params {
     param (response) {
       type (ClaudeResponse)
-      description (The Claude API response)
     }
   }
   content {
-    box {
-      halign (Center)
-      text ("#{value(response.text)}")
+    section {
+      content {
+        text ("#{value(response.text)}")
+      }
     }
   }
 }
